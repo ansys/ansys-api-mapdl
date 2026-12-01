@@ -1,0 +1,16 @@
+# Buf configuration used by CI to detect breaking changes in the proto files.
+# See README.md, "Versioning".
+version: v2
+modules:
+  - path: .
+    excludes:
+      - .venv
+      - build
+      - dist
+breaking:
+  use:
+    - FILE
+  ignore:
+    # One-off exception: C_StreamGrpc.proto was shipped up to 0.6.x but was never
+    # served by MAPDL and is not in ansGRPC. Remove this entry after 0.7.0 is released.
+    - ansys/api/mapdl/v0/C_StreamGrpc.proto

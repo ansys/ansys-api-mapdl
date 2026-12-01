@@ -186,6 +186,18 @@ message DownloadFileRequest {
 
 
 // ============================================================
+// GUI API
+
+message AnsGetListRequest {
+  string		message = 1;
+};
+
+message AnsGetListReply {
+  repeated string answer = 1;
+};
+
+
+// ============================================================
 // ===== API Definition
 
 service MapdlService{
