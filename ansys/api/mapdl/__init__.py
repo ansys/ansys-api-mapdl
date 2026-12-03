@@ -2,7 +2,10 @@
 
 import pathlib
 
-__all__ = ["__version__"]
+__all__ = ["__version__", "__api_version__"]
 
 with open(pathlib.Path(__file__).parent / "VERSION", encoding="utf-8") as f:
     __version__ = f.read().strip()
+
+# The package MAJOR.MINOR is the MAPDL gRPC API version (see README.md, "Versioning").
+__api_version__ = ".".join(__version__.split(".")[:2])
